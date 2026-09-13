@@ -39,6 +39,8 @@
       }
     </script>
     <link rel="stylesheet" href="styles.css">
+    <script src="assets/site-config.js"></script>
+    <script src="assets/site-analytics.js"></script>
   </head>
   <body>
     <div class="paw-bg" aria-hidden="true"></div>
@@ -118,12 +120,26 @@
         </div>
       </section>
 
+      <section class="section fortune-entry-section" aria-labelledby="game-entry-title">
+        <div class="container fortune-entry-card">
+          <div>
+            <p class="section-kicker">FREE GAME</p>
+            <h2 id="game-entry-title">ねこスナックラン公開中！</h2>
+            <p>
+              55〜70秒で魚を集める、ゆるかわ猫ゲーム。
+              Easy 70秒 / Normal 60秒 / Hard 55秒。今日のミッションに挑戦しよう。
+            </p>
+          </div>
+          <a class="button button-release" href="./cat-game/index.html">今すぐ遊ぶ</a>
+        </div>
+      </section>
+
       <section class="section original-song-section" id="original-song" aria-labelledby="original-song-title">
         <div class="container">
           <div class="original-song-hero-grid">
             <div class="original-song-copy">
               <p class="section-kicker">YOUR CAT, YOUR SONG</p>
-              <h2 id="original-song-title" class="original-song-title">
+              <h2 id="original-song-title" class="original-song-title" data-track-view="original_song_view" data-track-position="product_intro">
                 あなたと猫の思い出を、<br>
                 世界にひとつの歌に。
               </h2>
@@ -140,7 +156,8 @@
                 </p>
               </div>
             <div class="original-song-actions" aria-label="うちの子オリジナルソングの申込導線">
-                <a class="button button-release" href="original-song-form.html">モニター受付ページを見る</a>
+                <a class="button button-release" href="#song-examples">猫ソングの制作例を聴く</a>
+                <a class="button button-ghost" href="original-song-form.html">受付状況を見る</a>
                 <a class="button button-ghost" href="#original-song-price">料金と内容を見る</a>
               </div>
             </div>
@@ -165,6 +182,81 @@
             <span>短い思い出でも大丈夫</span>
             <span>制作者が内容を読み取ります</span>
             <span>先着3名モニター価格</span>
+          </div>
+
+          <div class="original-song-block song-examples" id="song-examples">
+            <div class="original-subhead">
+              <p class="section-kicker">STUDIO WORKS</p>
+              <h3 data-track-view="original_song_examples_view" data-track-position="product_examples">猫ソングの制作例を聴く</h3>
+              <p>猫ソングスタジオが公開している自主制作作品です。有料のお客様の納品事例ではありません。</p>
+            </div>
+            <div class="song-example-grid">
+              <a class="song-example" href="https://www.youtube.com/watch?v=XkligCLwXvM" target="_blank" rel="noopener noreferrer" data-track-event="original_song_example_click" data-track-position="product_examples" data-song-id="catKnows" data-destination="video">
+                <img src="https://i.ytimg.com/vi/XkligCLwXvM/hqdefault.jpg" width="480" height="360" loading="lazy" alt="猫は知っている・公開動画のサムネイル">
+                <div><span>自主制作作品</span><h4>猫は知っている</h4><p>猫と過ごす時間に、そっと寄り添う一曲。</p><strong>YouTubeで聴く</strong></div>
+              </a>
+              <a class="song-example" href="https://www.youtube.com/watch?v=t1rMK4Rj--0" target="_blank" rel="noopener noreferrer" data-track-event="original_song_example_click" data-track-position="product_examples" data-song-id="youCan" data-destination="video">
+                <img src="https://i.ytimg.com/vi/t1rMK4Rj--0/hqdefault.jpg" width="480" height="360" loading="lazy" alt="君はできる、必ずできる・公開動画のサムネイル">
+                <div><span>自主制作作品</span><h4>君はできる、必ずできる</h4><p>背中を押してほしい日に聴く、猫の応援歌。</p><strong>YouTubeで聴く</strong></div>
+              </a>
+            </div>
+            <p class="sample-note">うちの子ソングでは、お聞きした性格や思い出から、その子らしい歌を制作します。仕上がりの方向性は制作前に相談します。</p>
+            <a class="button button-ghost" href="#original-song-price">うちの子ソングの料金・内容を見る</a>
+          </div>
+
+          <div class="original-song-block pricing-block" id="original-song-price">
+            <div class="pricing-head">
+              <div>
+                <p class="section-kicker">MONITOR PRICE</p>
+                <h3 data-track-view="original_song_pricing_view" data-track-position="pricing">サービス開始モニター受付準備中</h3>
+              </div>
+              <span class="monitor-pill">先着3名様・受付準備中</span>
+            </div>
+            <div class="price-grid">
+              <article class="price-card" data-plan="original-song" data-price="2980">
+                <p class="price-plan">プラン1</p>
+                <h4>オリジナルソング制作</h4>
+                <p class="price-note">通常予定価格 5,000円 → モニター価格</p>
+                <p class="price">2,980円（税込）</p>
+                <ul>
+                  <li>オリジナル歌詞</li>
+                  <li>オリジナル楽曲</li>
+                  <li>音源データ</li>
+                  <li>簡易的な修正1回</li>
+                </ul>
+              </article>
+              <article class="price-card price-card-featured" data-plan="original-song-short-video" data-price="4980">
+                <p class="price-plan">プラン2</p>
+                <h4>オリジナルソング＋ショート動画</h4>
+                <p class="price-note">通常予定価格 8,000円 → モニター価格</p>
+                <p class="price">4,980円（税込）</p>
+                <ul>
+                  <li>オリジナル歌詞</li>
+                  <li>オリジナル楽曲</li>
+                  <li>音源データ</li>
+                  <li>写真3〜6枚を使った15〜30秒の縦型ショート動画</li>
+                  <li>歌詞テロップとやさしい切り替え演出</li>
+                  <li>簡易的な修正1回</li>
+                </ul>
+              </article>
+            </div>
+            <div class="monitor-note">
+              <p>
+                サービス開始時の先着3名モニター料金です。現在は安全な送信先を設定中のため、受付開始前の案内として公開しています。
+                完成作品の紹介可否は、お申し込み時に確認します。許可なく作品や個人情報を公開することはありません。
+              </p>
+              <a class="button button-release" href="original-song-form.html#request-form">受付ページを見る</a>
+            </div>
+          </div>
+
+          <div class="delivery-summary" aria-label="納品とお申し込みの確認事項">
+            <dl>
+              <div><dt>お届けするもの</dt><dd>歌詞・楽曲・音源データ。動画プランは写真3〜6枚を使った15〜30秒の縦型ショート動画付きです。</dd></div>
+              <div><dt>修正</dt><dd>簡易的な修正1回を含みます。曲全体の作り直しや大幅な方向変更は別途相談です。</dd></div>
+              <div><dt>制作前の確認</dt><dd>曲の方向性、音源の形式・長さ、納期を確認します。お支払い・キャンセル等の条件は受付開始前にご案内します。</dd></div>
+              <div><dt>写真と公開許可</dt><dd>素材の送付方法と利用範囲を事前に確認します。作品紹介の可否は別途お選びいただけます。</dd></div>
+            </dl>
+            <p>現在は受付準備中です。制作例と内容をご覧いただけます。申込みや決済はまだ開始していません。</p>
           </div>
 
           <div class="original-song-block">
@@ -222,7 +314,7 @@
               <li class="original-step">
                 <span>1</span>
                 <h4>思い出を送る</h4>
-                <p>専用フォームから、猫ちゃんの性格や思い出、希望する曲の雰囲気を送ってください。</p>
+                <p>受付開始後、専用フォームから猫ちゃんの性格や思い出、希望する曲の雰囲気をお送りください。</p>
               </li>
               <li class="original-step">
                 <span>2</span>
@@ -245,51 +337,6 @@
                 <p>音源データとしてお届けします。プランによって写真を使ったショート動画も制作します。</p>
               </li>
             </ol>
-          </div>
-
-          <div class="original-song-block pricing-block" id="original-song-price">
-            <div class="pricing-head">
-              <div>
-                <p class="section-kicker">MONITOR PRICE</p>
-                <h3>サービス開始モニター受付準備中</h3>
-              </div>
-              <span class="monitor-pill">先着3名様・受付準備中</span>
-            </div>
-            <div class="price-grid">
-              <article class="price-card" data-plan="original-song" data-price="2980">
-                <p class="price-plan">プラン1</p>
-                <h4>オリジナルソング制作</h4>
-                <p class="price-note">通常予定価格 5,000円 → モニター価格</p>
-                <p class="price">2,980円（税込）</p>
-                <ul>
-                  <li>オリジナル歌詞</li>
-                  <li>オリジナル楽曲</li>
-                  <li>音源データ</li>
-                  <li>簡易的な修正1回</li>
-                </ul>
-              </article>
-              <article class="price-card price-card-featured" data-plan="original-song-short-video" data-price="4980">
-                <p class="price-plan">プラン2</p>
-                <h4>オリジナルソング＋ショート動画</h4>
-                <p class="price-note">通常予定価格 8,000円 → モニター価格</p>
-                <p class="price">4,980円（税込）</p>
-                <ul>
-                  <li>オリジナル歌詞</li>
-                  <li>オリジナル楽曲</li>
-                  <li>音源データ</li>
-                  <li>写真3〜6枚を使った15〜30秒の縦型ショート動画</li>
-                  <li>歌詞テロップとやさしい切り替え演出</li>
-                  <li>簡易的な修正1回</li>
-                </ul>
-              </article>
-            </div>
-            <div class="monitor-note">
-              <p>
-                サービス開始時の先着3名モニター料金です。現在は安全な送信先を設定中のため、受付開始前の案内として公開しています。
-                制作事例として、完成作品の一部をSNSやホームページで紹介させていただく場合があります。公開不可の場合は、お申し込み時にお知らせください。
-              </p>
-              <a class="button button-release" href="original-song-form.html#request-form">受付ページを見る</a>
-            </div>
           </div>
 
           <div class="original-song-block original-song-notes">
@@ -344,19 +391,7 @@
         </div>
       </section>
 
-      <section class="section fortune-entry-section" aria-labelledby="game-entry-title">
-        <div class="container fortune-entry-card">
-          <div>
-            <p class="section-kicker">NEW GAME</p>
-            <h2 id="game-entry-title">ねこスナックラン公開中！</h2>
-            <p>
-              60秒で魚を集める、ゆるかわ猫ゲーム。
-              あなたは何点取れる？
-            </p>
-          </div>
-          <a class="button button-release" href="./cat-game/index.html">今すぐ遊ぶ</a>
-        </div>
-      </section>
+
 
       <section class="section fortune-entry-section" aria-labelledby="fortune-entry-title">
         <div class="container fortune-entry-card">

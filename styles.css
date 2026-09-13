@@ -2034,6 +2034,43 @@ select {
     padding: 52px 0 42px;
   }
 }
+/* Product examples and reception keep a readable, unframed section layout. */
+.nav-links { min-width: 0; gap: 14px; }
+.nav-links a { font-size: 13px; white-space: nowrap; }
+.nav-actions { flex-shrink: 0; }
+.nav-actions .nav-game, .nav-actions .nav-cta { white-space: nowrap; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: var(--header-offset, 170px); }
+.song-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.song-example { display: grid; overflow: hidden; min-width: 0; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+.song-example img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: contain; background: #eff5f0; }
+.song-example > div { padding: 18px; }
+.song-example span, .sample-note { color: var(--muted); font-size: 14px; }
+.song-example h4 { margin: 6px 0 10px; font-size: 20px; line-height: 1.5; }
+.song-example strong { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-dark); }
+.song-example:hover, .song-example:focus-visible { border-color: var(--teal); }
+.delivery-summary { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.delivery-summary dl { display: grid; gap: 16px; margin: 0; }
+.delivery-summary dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
+.delivery-summary dt { font-weight: 900; }
+.delivery-summary dd { margin: 0; color: var(--muted); }
+.delivery-summary > p { color: var(--teal-dark); font-weight: 700; }
+.form-layout > *, .form-grid > *, .form-hero-grid > * { min-width: 0; }
+.form-panel, .form-side-panel, .confirmation-panel { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.confirmation-panel { padding-top: 22px; }
+.form-group, .form-note-panel, .agreement-panel, .monitor-status-panel, .reception-paused-panel, .choice-card { border-radius: 8px; }
+.summary-list dd, .summary-list dt, .form-status { overflow-wrap: anywhere; white-space: pre-wrap; }
+.form-page button, .form-page .button { min-height: 48px; }
+.form-page button:disabled { cursor: wait; opacity: .65; }
+.form-page [data-privacy-link] { display: inline-block; padding: 12px 0; color: var(--teal-dark); }
+@media (max-width: 640px) {
+  .song-example-grid { grid-template-columns: 1fr; gap: 16px; }
+  .song-example h4 { font-size: 18px; }
+  .delivery-summary dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .form-panel, .form-side-panel, .confirmation-panel { padding: 0; }
+  .form-page .form-hero h1 { font-size: 26px; overflow-wrap: anywhere; }
+  .form-page .form-grid, .form-page .radio-grid { min-width: 0; }
+}
 /* Neko Uranai replacement panel */
 .neko-uranai-panel {
   position: relative;

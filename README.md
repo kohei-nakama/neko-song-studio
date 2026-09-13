@@ -1,5 +1,21 @@
 # 猫ソングスタジオ 今日の1曲ネコ占い
 
+## ゲームから制作例・受付への導線
+
+ゲームと既存の商品紹介を保持し、日替わりミッション・猫コレクションの結果から制作例と料金へ進める構成を追加しています。受付とGA4は現在未設定で、外部送信を開始していません。
+
+- 設定は `assets/site-config.js` に集約。
+- [計測の設定・指標](docs/measurement.md)
+- [受付の接続契約・公開先の判断](docs/reception-setup.md)
+- [曲リンクの検証と差し替え](docs/song-links.md)
+- [2週間の運用と投稿下書き](docs/operations-2weeks.md)
+
+### 開発用の確認
+
+`node tests/analytics.test.mjs` でタグの未設定・二重ロード・個人情報フィルタと構文を検証できます。
+
+`node tests/preview.mjs 8805` でローカル確認。`http://127.0.0.1:8805/_qa/game` はゲーム回帰テスト、`/_qa/form?scenario=success` は受信を模したフォーム検証です。フォームのシナリオは `preparing`, `success`, `error`, `invalid`, `html`, `timeout`, `full`, `closed`, `status-error`, `unverified`。結果は各ページの `qa-report` に表示されます。受信先への通信は模擬応答で置き換え、実送信しません。QAルートはローカルサーバー専用で本番サイトには存在しません。
+
 猫ソングスタジオの参加型コンテンツとして、スマホで遊べる静的Webアプリ「今日の1曲ネコ占い」を追加・改善しています。
 
 ## 追加機能
