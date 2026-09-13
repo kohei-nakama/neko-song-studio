@@ -9,6 +9,7 @@
 - [受付の接続契約・公開先の判断](docs/reception-setup.md)
 - [曲リンクの検証と差し替え](docs/song-links.md)
 - [2週間の運用と投稿下書き](docs/operations-2weeks.md)
+- [検証結果と未接続の項目](docs/verification.md)
 
 ### 開発用の確認
 
