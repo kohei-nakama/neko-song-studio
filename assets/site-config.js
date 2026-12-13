@@ -1,7 +1,7 @@
 // The only place to configure analytics, song destinations, and reception.
 // Keep reception disabled until the receiver, policies, and commercial hosting are approved.
 window.NEKO_SITE_CONFIG = {
-  analytics: { measurementId: '', debug: false },
+  analytics: { measurementId: 'G-4KZ5WK8MEL', debug: false },
   channelUrl: 'https://www.youtube.com/@nekosong_kouhei',
   songs: {
     youCan: {
