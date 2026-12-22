@@ -2129,3 +2129,26 @@ select {
   color: var(--muted);
   font-size: 0.82rem;
 }
+
+
+/* Music games */
+.music-games-section{padding-top:48px;padding-bottom:8px;scroll-margin-top:110px}
+.music-games-panel{border:1px solid var(--line);border-radius:28px;padding:32px;background:#fffaf2;box-shadow:0 14px 35px #5e341009}
+.music-games-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.music-games-heading h2{font-size:clamp(23px,3vw,32px);line-height:1.45;margin:6px 0 0}
+.music-games-heading>p{max-width:370px;font-size:15px;color:var(--muted)}
+.music-games-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.music-game-card{display:block;position:relative;isolation:isolate;padding:25px 24px;border-radius:21px;border:1px solid #dacef4;text-decoration:none;background:#f1eafb;color:#392956;overflow:hidden}
+.music-game-card:hover{box-shadow:0 7px 18px #593a2a16}
+.music-game-voice{background:#e7f2e9;border-color:#c4ddcd;color:#244d3b}
+.music-game-tag{display:inline-block;font-size:13px;font-weight:700;margin-bottom:16px;color:#72508f}
+.music-game-voice .music-game-tag{color:#3e6b58}
+.music-game-symbol{position:absolute;z-index:-1;right:19px;top:4px;font-size:92px;line-height:1;color:#7643c62b;transform:rotate(12deg)}
+.music-game-voice .music-game-symbol{color:#3b816c35}
+.music-game-card h3{font-size:25px;line-height:1.4;margin:0 0 9px}.music-game-card p{font-size:16px;max-width:440px;line-height:1.8;margin:0}
+.music-game-action{display:inline-block;margin-top:19px;padding:10px 17px;border-radius:12px;background:#6c46c8;color:#fff;font-size:15px;font-weight:700}
+.music-game-voice .music-game-action{background:#356b55}
+.music-game-note{font-size:13px;color:var(--muted);margin:15px 0 0}
+@media(max-width:650px){.music-games-section{padding-top:25px}.music-games-panel{padding:22px 17px;border-radius:22px}.music-games-heading{display:block}.music-games-heading>p{margin-top:12px}.music-games-grid{grid-template-columns:1fr;gap:12px}.music-game-card{padding:21px}.music-game-card h3{font-size:24px}.music-game-symbol{font-size:78px}}
+
+@media(max-width:650px){.music-games-section{scroll-margin-top:220px}}

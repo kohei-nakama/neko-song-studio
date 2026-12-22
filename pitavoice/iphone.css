@@ -1,0 +1,306 @@
+/* Pita Voice — phone playroom and standalone display */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { overscroll-behavior-y:contain; }
+button,summary { touch-action:manipulation; }
+.boot { display:grid;place-content:center;justify-items:center;gap:16px;min-height:100svh;font-size:22px;font-weight:800; }
+.boot img,.install-intro img { border-radius:24%; }
+.brand-mark { object-fit:cover;box-shadow:0 2px 4px #4a2f9e1f; }
+.mobile-help { display:none; }
+.install-link,.quick-links button { display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650;color:#5d46bd;min-height:44px;font-size:14px; }
+.install-link .icon,.quick-links .icon { width:18px;height:18px; }
+.nav-bottom .install-link { width:100%;font-size:13px;margin:0 0 14px; }
+.install-intro { display:flex;align-items:center;gap:13px;background:#f5f2ff;border-radius:16px;padding:16px; }
+.install-intro b { font-size:18px; }
+.install-intro img { flex:none; }
+.install-steps { padding-left:1.5em;font-size:16px;line-height:1.75; }
+.install-steps li { padding-left:6px;margin-block:12px; }
+.install-steps li::marker { color:var(--purple);font-weight:800; }
+.install-steps .icon { width:19px;height:19px;vertical-align:text-bottom;color:#6142dc; }
+.link-input { width:100%;font-size:16px;margin-top:12px; }
+.error-box button { margin:10px auto 0;display:block; }
+.prompt-text span { display:inline-block;max-width:100%;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone; }
+.prompt-text span.active { background:#ebe4ff;color:#5b32d5;box-shadow:0 0 0 2px #ebe4ff; }
+.turn-strip { position:relative; }
+.field select {
+  appearance:none; -webkit-appearance:none; padding-right:36px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 5 5 5 5-5' stroke='%2368588d' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+}
+@media (min-width:651px) and (max-width:900px) {
+  .nav-bottom .install-link span { display:none; }
+}
+@media (max-width:650px), (max-width:980px) and (max-height:540px) {
+  :root {
+    font-size:16px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    --left:max(16px,env(safe-area-inset-left,0px));--right:max(16px,env(safe-area-inset-right,0px));
+    --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+    --fg:#282339;--muted:#6e697c;--purple:#6845e5;
+  }
+  body { color:var(--fg); }
+  .shell { display:block;min-height:100svh; }
+  .sidebar,.breadcrumb,.mobile-nav,.footer,.top-actions .mic-status { display:none; }
+  .main { padding:var(--top) var(--right) calc(18px + var(--bottom)) var(--left); }
+  .main>.topbar,.content { max-width:560px;margin:0 auto; }
+  .topbar { height:68px;padding:0;gap:6px;border:0; }
+  .mobile-brand { display:block; }
+  .mobile-brand .brand { gap:9px;min-height:44px; }
+  .mobile-brand .brand-mark { width:37px;height:37px;border-radius:11px; }
+  .mobile-brand .brand-text { display:block;line-height:1.2; }
+  .mobile-brand .brand-name { font-size:20px;font-weight:850; }
+  .mobile-brand .brand-en { display:none!important; }
+  .top-actions { gap:4px; }
+  .small-button { min-height:44px;border-radius:14px;padding:8px 12px;font-size:14px;gap:5px; }
+  .small-button .icon { width:17px;height:17px; }
+  .icon-button { width:44px;height:44px;flex-shrink:0;color:#62577d;border-radius:14px; }
+  .mobile-help { display:flex;background:transparent;color:#50495e; }
+  .mobile-help .icon { width:24px;height:24px; }
+  .phone-home { padding-bottom:82px; }
+  .phone-hero {
+    position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;
+    background-color:#ebe6ff;border-radius:23px;padding:19px 18px;
+    background-image:linear-gradient(100deg,#eeeaff 12%,#eeebffb0 44%,transparent 74%),linear-gradient(#d7cff680 1px,transparent 1px),linear-gradient(90deg,#d7cff680 1px,transparent 1px);
+    background-size:auto,24px 24px,24px 24px;
+  }
+  .phone-hero h1 { font-size:clamp(25px,7vw,32px);line-height:1.3;letter-spacing:-.055em;font-weight:850; }
+  .phone-hero h1 em { color:#603ed3;font-style:normal; }
+  .phone-hero p { font-size:14px;line-height:1.55;margin-top:9px;color:#514869;font-weight:500; }
+  .phone-mic { position:absolute;z-index:-1;right:1%;top:50%;transform:translateY(-50%);width:43%;max-height:98%; }
+  .phone-heading { display:flex;align-items:center;justify-content:space-between;margin:19px 1px 10px; }
+  .phone-heading h2 { font-size:17px;letter-spacing:-.025em;font-weight:800; }
+  .phone-heading span { color:var(--muted);font-size:13px; }
+  .mode-list { display:grid;gap:9px; }
+  .choice {
+    padding:12px 14px;gap:12px;display:flex;align-items:center;width:100%;text-align:left;
+    border-radius:18px;background:white;border:1px solid #e6e5e9;box-shadow:0 2px 3px #2f1f4004;
+  }
+  .choice .mode-icon { height:44px;width:44px;flex:none;margin:0;border-radius:14px;color:#6740d9;background:#eee9ff; }
+  .choice .mode-icon .icon { width:24px;height:24px; }
+  .choice[data-mode=knockout] .mode-icon { background:#eef6d7;color:#647c26; }
+  .choice[data-mode=practice] .mode-icon { background:#ffebe0;color:#b65f31; }
+  .choice-text { flex:1;min-width:0;display:grid;gap:3px; }
+  .choice-text b { font-size:17px;line-height:1.35;letter-spacing:-.02em; }
+  .choice-text>span { font-size:13px;color:#645f70;line-height:1.45; }
+  .choice .mode-check { width:22px;height:22px;border:1.5px solid #d5d1dd;flex:none; }
+  .choice.is-selected { color:white;background:#6847e7;border-color:#6847e7;box-shadow:0 4px 10px #6244c91a; }
+  .choice.is-selected .mode-icon { background:#ffffff29;color:white; }
+  .choice.is-selected .choice-text>span { color:#f0ecff; }
+  .choice.is-selected .mode-check { background:#e6fa87;border-color:#e6fa87; }
+  .choice.is-selected .mode-check .icon { width:16px;height:16px;stroke:#4925b9;stroke-width:3;opacity:1; }
+  .quick-options { margin-top:15px;background:white;padding:0 14px;border:1px solid #e7e5ec;border-radius:18px; }
+  .member-row,.option-summary,.member-row>button { display:flex;align-items:center;gap:8px;padding:0;font-weight:700;font-size:15px;min-height:57px; }
+  .member-row { justify-content:space-between; }
+  .member-row>button { flex:1; }
+  .member-row>button .icon,.option-summary .icon { color:var(--purple);width:19px;height:19px; }
+  .member-row>button span,.option-summary span { font-weight:500;font-size:13px;color:#665591; }
+  .member-row>button span { color:#6141c4;font-weight:600; }
+  .stepper { gap:8px; }
+  .stepper strong { min-width:35px;font-size:18px; }
+  .stepper strong small { font-size:13px;margin-left:3px;color:#554e65; }
+  .stepper button { width:44px;height:44px;border:0;border-radius:13px;background:#f2effb;color:#6344d0;font-size:22px; }
+  .member-row~.option-summary { border-top:1px solid #ecebf0; }
+  .option-summary { width:100%;scroll-margin-top:calc(8px + var(--top));text-align:left; }
+  .option-summary span { flex:1;color:#655e74;text-align:right; }
+  .option-summary .icon:last-child { color:#938ca2; }
+  .option-summary[aria-expanded=true] .icon:last-child { transform:rotate(180deg); }
+  .players-input { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0 14px; }
+  .name-entry { padding:4px 6px;gap:5px;border-radius:11px; }
+  .name-entry .avatar { font-size:12px;width:24px;height:24px; }
+  .name-entry input { min-height:36px;font-size:16px;width:100%;min-width:0;scroll-margin:100px 0 150px; }
+  .rule-fields { padding:4px 0 15px; }
+  .settings-row { display:grid;gap:5px;margin:0 0 16px;grid-template-columns:1fr; }
+  .settings-row label,.field,.check-field { font-size:15px;color:#484153;font-weight:600; }
+  .segmented { gap:3px;border-radius:14px; }
+  .segmented button { padding:6px;font-size:14px;min-height:44px;flex:1;color:#655d71;border-radius:11px; }
+  .advanced-content { display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:16px; }
+  .field select { font-size:16px;min-height:48px; }
+  .field small,.check-field small { font-size:13px;color:var(--muted);font-weight:400;line-height:1.6; }
+  .check-field { gap:12px;align-items:center;line-height:1.5;min-height:44px; }
+  .check-field input { width:23px;height:23px;flex-shrink:0;margin:0; }
+  .rule-fields .secondary { width:100%;margin-top:20px; }
+  .quick-links { display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:7px auto 0; }
+  .quick-links button { font-size:13px; }
+  .quick-links button:last-child { color:#625d6c; }
+  .phone-dock { position:fixed;left:0;bottom:0;right:0;z-index:15;border-top:1px solid #e9e8eb;background:#fffc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:12px var(--right) calc(12px + var(--bottom)) var(--left); }
+  .phone-dock>div { display:flex;gap:12px;margin:auto;max-width:560px; }
+  .records-button { display:grid;justify-items:center;align-content:center;width:57px;gap:2px;color:#53496d;font-weight:650;font-size:13px;line-height:1.3; }
+  .phone-dock .primary { flex:1;font-size:17px;min-height:54px; }
+  .phone-dock .primary .icon { fill:currentColor;width:16px;height:16px; }
+  .phone-home:has(input[data-name]:focus) .phone-dock { display:none; }
+  .primary,.secondary,.modal-actions .primary,.modal-actions .secondary { min-height:50px;padding:12px 15px;gap:8px;font-size:16px;border-radius:15px; }
+  .secondary { color:#594987; }
+  .resume-banner { margin:0 0 14px;padding:13px;gap:9px; }
+  .resume-banner b { font-size:15px;color:#4d3986; }
+  .resume-banner p { font-size:13px;color:#675c7a; }
+  .resume-banner .small-button { font-size:14px;min-height:44px; }
+  .resume-icon { display:none; }
+  .modal-backdrop { padding:calc(12px + var(--top)) var(--right) calc(12px + var(--bottom)) var(--left); }
+  .modal { padding:20px;max-height:100%;overscroll-behavior:contain;border-radius:22px; }
+  .modal-header { margin-bottom:16px;gap:6px; }
+  .modal-header h2 { font-size:19px;line-height:1.5; }
+  .modal p,.help-step p,.help-detail { font-size:15px;color:#60596b;line-height:1.7; }
+  .help-step h3 { font-size:16px; }
+  .help-step { gap:10px; }
+  .help-detail { padding:14px; }
+  .modal-actions { gap:8px; }
+  .modal-actions button { flex:1;white-space:nowrap; }
+  .mic-test { padding:20px 8px; }
+  .mic-test .live-value { font-size:clamp(22px,7.5vw,38px); }
+  .mic-test .tiny { font-size:12px; }
+  .mic-test p { font-size:14px; }
+  .error-box { font-size:14px;color:#8e4025;padding:12px; }
+  #toast { bottom:calc(var(--bottom) + 83px);font-size:14px;width:max-content;max-width:90vw; }
+}
+@media (max-width:650px), (max-width:980px) and (max-height:540px) {
+  #app[data-view=game] .topbar { display:none; }
+  .game-wrap { padding:5px 0 12px; }
+  .game-top { margin:0 0 7px;gap:5px; }
+  .game-top .back-button { min-height:44px;color:#6146bd;font-size:14px;font-weight:650;padding-inline:2px; }
+  .round-tag { font-size:13px;color:#62546e;letter-spacing:.025em; }
+  .turn-strip { padding:2px 1px 6px;margin-bottom:6px;scrollbar-width:none; }
+  .turn-chip { font-size:12px;gap:6px;padding:6px 9px;color:#6c6278; }
+  .turn-chip strong { font-size:13px; }
+  .turn-chip .avatar { font-size:12px; }
+  .stage { border-radius:20px; }
+  .stage-head { padding:13px 14px 0;gap:7px;font-size:13px; }
+  .player-label { min-width:0;gap:6px;overflow-wrap:anywhere; }
+  .player-label b { font-size:15px; }
+  .stage-head .tag { font-size:12px;flex:none;padding:3px 7px; }
+  .stage-instructions { display:none; }
+  .take-progress { margin:13px 14px 0;line-height:1.5;font-size:13px;color:#665479; }
+  .take-progress b { font-size:13px;color:#665479; }
+  .prompt-text { font-size:clamp(18px,5.3vw,24px);line-height:1.55;padding:12px 12px 3px;letter-spacing:.01em;overflow-wrap:anywhere;text-wrap:balance; }
+  .pitch-stage { padding:12px 11px 6px; }
+  .pitch-chart { margin-left:0;height:clamp(104px,18svh,165px); }
+  .pitch-axis,.word-chunk small { display:none; }
+  .target-note { left:3px;right:3px;height:28px;color:#623fa9;font-size:14px; }
+  .target-note span { font-size:11px!important; }
+  .word-chunks { margin:7px 0 0;gap:3px; }
+  .word-chunk,.pitch-review .word-chunk { color:#5f566b;font-size:13px;padding:5px 2px;line-height:1.45; }
+  .word-chunk.active { color:#5033c8; }
+  .chart-legend { font-size:12px;color:#6a5d7b;margin:6px auto 3px;gap:12px; }
+  .live-panel { min-height:61px;padding:8px;gap:9px; }
+  .live-value { font-size:19px;line-height:1.25;min-width:45px; }
+  .live-value small { display:block;color:#65577a;font-size:12px;margin:2px auto 0; }
+  .live-help { font-size:14px;min-width:0;line-height:1.4;color:#665978; }
+  .volume-bars { min-width:32px; }
+  .stage-actions { display:flex;flex-direction:row;flex-wrap:wrap;gap:9px;padding:13px; }
+  .stage-actions .primary,.stage-actions .secondary { font-size:15px;padding:12px 7px;min-width:0;flex:1 1 auto;min-height:51px;width:auto; }
+  .stage-actions .secondary { color:#55457b; }
+  .stage-foot { font-size:12px;color:#675f72;line-height:1.6;margin:0 12px 14px; }
+  .game-bottom { font-size:12px;color:#62566d;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin-top:12px; }
+  .game-bottom button { font-size:14px;color:#6046ad;min-height:44px; }
+  .game-bottom button .icon { height:17px;width:17px; }
+  .handoff { padding:27px 17px; }
+  .handoff h1 { font-size:28px; }
+  .handoff h1 small,.handoff p { font-size:16px;color:#5f526f; }
+  .handoff-eyebrow { font-size:12px;color:#685678; }
+  .handoff-rule,.handoff-note { font-size:13px;color:#665878; }
+  .handoff .primary { font-size:16px; }
+  .result-kicker,.chunk-result,.practice-stat,.chunk-result span,.rank-score .status-text,.session-title p,.rank-name small { color:#655577;font-size:13px; }
+  .result-view { padding:20px 12px 5px; }
+  .result-copy { font-size:15px;color:#615573;line-height:1.65; }
+  .result-breakdown { gap:5px;margin-top:16px; }
+  .chunk-result { padding:8px 3px; }
+  .chunk-result b { font-size:20px;color:#6940b2; }
+  .chunk-result b small { font-size:12px!important; }
+  .practice-stat { flex-wrap:wrap;gap:4px 14px; }
+  .pitch-review { margin:0 12px 13px; }
+  .pitch-review summary { font-size:14px;color:#635077;min-height:46px; }
+  .pitch-review .pitch-stage { padding:15px 8px 10px; }
+  .pitch-review .pitch-chart { height:115px; }
+  .rank-name,.session-title h1 { min-width:0;overflow-wrap:anywhere; }
+  .rank-name { font-size:15px; }
+  .rank-score { font-size:22px;color:#6b4891; }
+  .rank-score small { font-size:12px; }
+  .end-actions { flex-direction:column; }
+  .history-wrap { padding-top:18px; }
+  .page-heading { gap:9px; }
+  .page-heading h1 { font-size:23px; }
+  .page-heading p,.history-info p,.stat-box span { color:#61566d;font-size:13px;line-height:1.5; }
+  .page-heading .small-button { flex-shrink:0; }
+  .history-stats { gap:7px; }
+  .stat-box { padding:12px 8px; }
+  .stat-box span { font-size:12px;letter-spacing:0; }
+  .stat-box b { font-size:24px; }
+  .history-info h3,.empty-state p { font-size:15px; }
+  .history-score { font-size:22px;color:#69469f; }
+  .empty-state p { color:#685b73; }
+  .empty-state .primary .icon { width:18px;height:18px;margin:0; }
+}
+@media (max-width:370px) {
+  :root { --left:12px;--right:12px; }
+  .mobile-brand .brand { gap:6px; }
+  .mobile-brand .brand-mark { width:32px;height:32px; }
+  .mobile-brand .brand-name { font-size:18px; }
+  .small-button { font-size:13px;padding:7px; }
+  .top-actions { gap:0; }
+  .phone-hero { padding:15px 13px; }
+  .phone-mic { width:40%; }
+  .choice { padding:11px;gap:9px; }
+  .choice .mode-icon { width:38px;height:38px; }
+  .choice-text>span { font-size:12px; }
+  .quick-options { padding:0 10px; }
+  .member-row>button { gap:5px; }
+  .member-row>button span { font-size:12px; }
+  .stepper { gap:3px; }
+  .phone-heading span,.option-summary span { font-size:12px; }
+  .modal-header h2 {font-size:17px;}
+  .modal .mic-test {padding:12px 8px;}
+  .modal .mic-test .volume-bars {margin:6px auto;}
+  .modal .mic-test .live-value {margin-block:4px;}
+  .players-input { grid-template-columns:minmax(0,1fr); }
+  .target-note span { display:none; }
+  .live-panel .volume-bars { display:none; }
+  .modal { padding:16px; }
+  .modal-actions { flex-direction:column; }
+  .modal-actions button { width:100%; }
+}
+@media (max-height:540px) and (max-width:980px) and (orientation:landscape) {
+  .phone-dock { position:static;background:transparent;margin-top:4px;padding:10px 0;border:0; }
+  .phone-home { padding-bottom:0; }
+  .phone-hero { padding:12px 18px; }
+  .phone-hero h1 { font-size:23px; }
+  .phone-hero p,.game-wrap:has(#live-note) .turn-strip,.game-wrap:has(#live-note) .stage-head,.game-wrap:has(#live-note) .chart-legend { display:none; }
+  .game-wrap:has(#live-note) .stage { display:grid;grid-template-columns:minmax(0,1fr) 172px; }
+  .game-wrap:has(#live-note) .stage>* { grid-column:1; }
+  .game-wrap:has(#live-note) .stage .live-panel { grid-column:2;grid-row:1/3;flex-direction:column;text-align:center;gap:0; }
+  .game-wrap:has(#live-note) .stage .stage-actions { grid-column:2;grid-row:3;align-content:center; }
+  .game-wrap:has(#live-note) .error-box { grid-column:1/-1; }
+  .game-wrap:has(#live-note) .prompt-text { font-size:17px;line-height:1.4;padding:6px 10px 0; }
+  .game-wrap:has(#live-note) .pitch-chart { height:81px; }
+  .game-wrap:has(#live-note) .live-panel .volume-bars { display:none; }
+  .game-wrap:has(#live-note) .stage-foot { grid-column:1/-1; }
+  .game-wrap:has(#live-note) .take-progress { margin-top:7px; }
+}
+@media (max-width:380px) {
+  .topbar .brand-name,.topbar .small-button { white-space:nowrap; }
+  .topbar { gap:4px; }
+  .topbar .brand { gap:6px; }
+  .topbar .small-button { font-size:13px;padding-inline:8px; }
+}
+@media (max-width:350px) {
+  .mobile-help { display:none; }
+  .phone-hero { padding:12px 14px; }
+  .phone-hero h1 { font-size:22px; }
+  .phone-hero p { font-size:13px; }
+  .choice-text b { font-size:16px; }
+  .choice { padding:10px 9px;gap:8px; }
+  .choice .mode-check { width:19px;height:19px; }
+  .member-row>button { flex-wrap:wrap;justify-content:center;column-gap:5px;row-gap:1px;padding:6px 0; }
+  .member-row>button span { flex-basis:100%; }
+  .option-summary { font-size:14px;gap:5px; }
+  .option-summary span { letter-spacing:-.025em; }
+  .quick-links { gap:4px; }
+  .quick-links button { font-size:12px; }
+  .modal-actions button { white-space:normal; }
+}
+@media (max-width:650px) {
+  .handoff p,.handoff-rule,.result-copy { text-wrap:pretty; }
+  .phone-home:has(.resume-banner) .phone-hero { display:none; }
+  .quick-options { scroll-margin-bottom:calc(90px + var(--bottom)); }
+  .phone-home:has(#rule-fields:not(.hidden)) .phone-dock { position:static;padding:8px 0;background:transparent;border:0; }
+  .phone-home:has(#rule-fields:not(.hidden)) { padding-bottom:0; }
+}
+
+.ear-entry{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:#eee8ff;border:1px solid #d8cafb;border-radius:16px;padding:13px 16px;color:#5c35bd;margin:8px 0 16px;min-height:68px}.ear-entry b{font-size:16px}.ear-entry span{font-size:13px;color:#75628d}
+
+.studio-return{display:block;text-align:center;font-size:14px;color:#68528f;text-underline-offset:3px;min-height:44px;padding:10px;margin-top:6px}
